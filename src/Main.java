@@ -89,6 +89,24 @@ public class Main {
         foundArticle.setTitle(newTitle);
         foundArticle.setBody(newBody);
         System.out.println(id + "번 게시글이 수정되었습니다.");
+      } else if (cmd.startsWith("article detail")) {
+        int id = Integer.parseInt(cmd.split(" ")[2]);
+
+        Article foundArticle = null;
+        for (Article article : articles) {
+          if (article.getId() == id) {
+            foundArticle = article;
+            break;
+          }
+        }
+        if (foundArticle == null) {
+          System.out.println("해당 게시글은 없습니다.");
+          continue;
+        }
+        System.out.println("번호 : " + foundArticle.getId());
+        System.out.println("제목 : " + foundArticle.getTitle());
+        System.out.println("내용 : " + foundArticle.getBody());
+
       }
     }
     System.out.println("== 프로그램 종료 ==");
