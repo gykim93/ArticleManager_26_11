@@ -3,13 +3,15 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-  static List<Article> articles = new ArrayList<>();
+  // static List<Article> articles = new ArrayList<>();
 
   public static void main(String[] args) {
     System.out.println("== 프로그램 시작 ==");
     Scanner sc = new Scanner(System.in);
+    List<Article> articles = new ArrayList<>();
+
     int lastArticleId = 3;
-    makeTestData();
+    makeTestData(articles);
     while (true) {
       System.out.print("명령어 ) ");
       String cmd = sc.nextLine().trim();
@@ -37,14 +39,29 @@ public class Main {
 
         System.out.printf("%d번 글이 작성되었습니다.\n", id);
         lastArticleId++;
-      } else if (cmd.equals("article list")) {
+      } else if (cmd.startsWith("article list")) { //article list 제목
         System.out.println("== 게시글 목록 ==");
         if (articles.size() == 0) {
           System.out.println("게시글이 존재하지 않습니다.");
-        } else {
+          continue;
+        }
+        String searchKeyword = cmd.substring("article list".length()).trim();
+        List<Article> forPrintArticles = articles;
+        if (searchKeyword.length() > 0) {
+          System.out.println("검색어 : " + searchKeyword);
+          forPrintArticles = new ArrayList<>();
+          for (Article article : articles) {
+            if (article.getTitle().contains(searchKeyword)) {
+              forPrintArticles.add(article);
+            }
+          }
+          if (forPrintArticles.size() == 0) {
+            System.out.println("검색 결과 없음");
+            continue;
+          }
           System.out.println("번호  /  날짜  /  제목  /  내용");
-          for (int i = articles.size() - 1; i >= 0; i--) {
-            Article article = articles.get(i);
+          for (int i = forPrintArticles.size() - 1; i >= 0; i--) {
+            Article article = forPrintArticles.get(i);
             if (Util.getNowStr().split(" ")[0].equals(article.getRegDate().split(" ")[0])) {
               System.out.printf("%d  /  %s  /  %s  /  %s\n", article.getId(), article.getRegDate().split(" ")[1], article.getTitle(), article.getBody());
             } else {
@@ -52,12 +69,13 @@ public class Main {
             }
           }
         }
+
         //"article delete 3"
       } else if (cmd.startsWith("article delete")) {
         System.out.println("== 게시글 삭제 ==");
         int id = Integer.parseInt(cmd.split(" ")[2]);
 
-        Article foundArticle = getArticleById(id);
+        Article foundArticle = getArticleById(id, articles);
         if (foundArticle == null) {
           System.out.println("해당 게시글은 없습니다.");
           continue;
@@ -67,7 +85,7 @@ public class Main {
       } else if (cmd.startsWith("article modify")) {
         int id = Integer.parseInt(cmd.split(" ")[2]);
 
-        Article foundArticle = getArticleById(id);
+        Article foundArticle = getArticleById(id, articles);
         if (foundArticle == null) {
           System.out.println("해당 게시글은 없습니다.");
           continue;
@@ -89,7 +107,7 @@ public class Main {
       } else if (cmd.startsWith("article detail")) {
         int id = Integer.parseInt(cmd.split(" ")[2]);
 
-        Article foundArticle = getArticleById(id);
+        Article foundArticle = getArticleById(id, articles);
         if (foundArticle == null) {
           System.out.println("해당 게시글은 없습니다.");
           continue;
@@ -106,7 +124,7 @@ public class Main {
     sc.close();
   }
 
-  private static Article getArticleById(int id) {
+  private static Article getArticleById(int id, List<Article> articles) {
     for (Article article : articles) {
       if (article.getId() == id) {
         return article;
@@ -115,7 +133,7 @@ public class Main {
     return null;
   }
 
-  private static void makeTestData() {
+  private static void makeTestData(List<Article> articles) {
     System.out.println("== 테스트 데이터 생성 ==");
     articles.add(new Article(1, "2026-12-03 18:00:00", "2026-12-03 18:30:00", "제목1", "내용1"));
     articles.add(new Article(2, Util.getNowStr(), Util.getNowStr(), "제목2", "내용2"));
