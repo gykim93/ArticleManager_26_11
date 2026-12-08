@@ -12,9 +12,10 @@ public class Main {
     List<Member> members = new ArrayList<>();
 
     int lastArticleId = 3;
-    int lastMemberId = 0;
+    int lastMemberId = 3;
 
     makeTestData(articles);
+    memberMakeTestData(members);
     while (true) {
       System.out.print("명령어 ) ");
       String cmd = sc.nextLine().trim();
@@ -97,17 +98,16 @@ public class Main {
             System.out.println("검색 결과 없음");
             continue;
           }
-          System.out.println("번호  /  날짜  /  제목  /  내용");
-          for (int i = forPrintArticles.size() - 1; i >= 0; i--) {
-            Article article = forPrintArticles.get(i);
-            if (Util.getNowStr().split(" ")[0].equals(article.getRegDate().split(" ")[0])) {
-              System.out.printf("%d  /  %s  /  %s  /  %s\n", article.getId(), article.getRegDate().split(" ")[1], article.getTitle(), article.getBody());
-            } else {
-              System.out.printf("%d  /  %s  /  %s  /  %s\n", article.getId(), article.getRegDate().split(" ")[0], article.getTitle(), article.getBody());
-            }
+        }
+        System.out.println("번호  /  날짜  /  제목  /  내용");
+        for (int i = forPrintArticles.size() - 1; i >= 0; i--) {
+          Article article = forPrintArticles.get(i);
+          if (Util.getNowStr().split(" ")[0].equals(article.getRegDate().split(" ")[0])) {
+            System.out.printf("%d  /  %s  /  %s  /  %s\n", article.getId(), article.getRegDate().split(" ")[1], article.getTitle(), article.getBody());
+          } else {
+            System.out.printf("%d  /  %s  /  %s  /  %s\n", article.getId(), article.getRegDate().split(" ")[0], article.getTitle(), article.getBody());
           }
         }
-
         //"article delete 3"
       } else if (cmd.startsWith("article delete")) {
         System.out.println("== 게시글 삭제 ==");
@@ -179,7 +179,12 @@ public class Main {
     }
     return null;
   }
-
+  private static void memberMakeTestData(List<Member> members) {
+    System.out.println("== 회원 테스트 데이터 생성 ==");
+    members.add(new Member(1, Util.getNowStr(), Util.getNowStr(), "test1", "test1", "회원1"));
+    members.add(new Member(2, Util.getNowStr(), Util.getNowStr(), "test2", "test2", "회원2"));
+    members.add(new Member(3, Util.getNowStr(), Util.getNowStr(), "test3", "test3", "회원3"));
+  }
   private static void makeTestData(List<Article> articles) {
     System.out.println("== 테스트 데이터 생성 ==");
     articles.add(new Article(1, "2026-12-03 18:00:00", "2026-12-03 18:30:00", "제목1", "내용1"));
