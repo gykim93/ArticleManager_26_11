@@ -120,6 +120,11 @@ public class ArticleController extends Controller {
       System.out.println("해당 게시글은 없습니다.");
       return;
     }
+    // 게시글 삭제에 대한 권한체크
+    if (foundArticle.getMemberId() != loginedMember.getId()){
+      System.out.println("게시글에 대한 권한이 없습니다.");
+      return;
+    }
     articles.remove(foundArticle);
     System.out.println(id + "번 게시글이 삭제되었습니다.");
   }
@@ -131,6 +136,11 @@ public class ArticleController extends Controller {
     Article foundArticle = getArticleById(id, articles);
     if (foundArticle == null) {
       System.out.println("해당 게시글은 없습니다.");
+      return;
+    }
+    // 게시글 수정에 대한 권한체크
+    if (foundArticle.getMemberId() != loginedMember.getId()){
+      System.out.println("게시글에 대한 권한이 없습니다.");
       return;
     }
     System.out.println("기존 title : " + foundArticle.getTitle());
