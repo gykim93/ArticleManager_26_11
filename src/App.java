@@ -1,19 +1,16 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class App {
   public void run() {
     System.out.println("== 프로그램 시작 ==");
     Scanner sc = new Scanner(System.in);
-    List<Article> articles = new ArrayList<>();
+
     MemberController memberController = new MemberController(sc);
     ArticleController articleController = new ArticleController(sc);
 
-    int lastArticleId = 3;
     memberController.memberMakeTestData();
     articleController.makeTestData();
-
+    Controller controller = null;
     while (true) {
       System.out.print("명령어 ) ");
       String cmd = sc.nextLine().trim();
@@ -24,19 +21,22 @@ public class App {
         System.out.println("명령어를 입력해주세요.");
         continue;
       }
-      if (cmd.equals("member join")) {
-        memberController.doJoin();
-      } else if (cmd.equals("article write")) {
-        articleController.doWrite();
-      } else if (cmd.startsWith("article list")) {
-        articleController.showList(cmd);
-      } else if (cmd.startsWith("article delete")) {
-        articleController.doDelete(cmd);
-      } else if (cmd.startsWith("article modify")) {
-        articleController.doModify(cmd);
-      } else if (cmd.startsWith("article detail")) {
-        articleController.showDetail(cmd);
+      String[] cmdBits = cmd.split(" ");
+      String controllerName = cmdBits[0];
+      if (cmdBits.length == 1) {
+        System.out.println("명령어 확인이 필요합니다.");
+        continue;
       }
+      String actionMethodName = cmdBits[1];
+      if (controllerName.equals("article")) {
+        controller = articleController;
+      } else if (controllerName.equals("member")) {
+        controller = memberController;
+      } else {
+        System.out.println("지원하지 않는 기능");
+        continue;
+      }
+      controller.doAction(cmd, actionMethodName);
     }
     System.out.println("== 프로그램 종료 ==");
     sc.close();

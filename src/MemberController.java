@@ -2,18 +2,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class MemberController {
-  Scanner sc;
-  int lastMemberId = 3;
+public class MemberController extends Controller {
+  private Scanner sc;
+  private int lastMemberId = 3;
   private List<Member> members;
+  private String cmd;
 
   public MemberController(Scanner sc) {
     this.sc = sc;
     this.members = new ArrayList<>();
   }
-
+  public void doAction(String cmd, String actionMethodName) {
+   this.cmd = cmd;
+   switch (actionMethodName){
+     case "join":
+       doJoin();
+       break;
+   }
+  }
   // 회원가입
-  public void doJoin() {
+  private void doJoin() {
     System.out.println("== 회원가입 ==");
     int id = lastMemberId + 1;
     String loginId = null;
