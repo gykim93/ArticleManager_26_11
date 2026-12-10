@@ -22,24 +22,12 @@ public class MemberController extends Controller {
     this.cmd = cmd;
     switch (actionMethodName) {
       case "join":
-        if (isLogined()) {
-          System.out.println("이미 로그인중");
-          return;
-        }
         doJoin();
         break;
       case "login":
-        if (isLogined()) {
-          System.out.println("이미 로그인중");
-          return;
-        }
         doLogin();
         break;
       case "logout":
-        if (!isLogined()) {
-          System.out.println("이미 로그아웃 중");
-          return;
-        }
         doLogout();
         break;
     }

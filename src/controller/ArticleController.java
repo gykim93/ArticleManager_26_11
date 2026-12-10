@@ -23,10 +23,6 @@ public class ArticleController extends Controller {
 
     switch (actionMethodName) {
       case "write":
-        if (isLogined() == false) {
-          System.out.println("로그인 후 글쓰기");
-          return;
-        }
         doWrite();
         break;
       case "list":
@@ -36,17 +32,9 @@ public class ArticleController extends Controller {
         showDetail();
         break;
       case "delete":
-        if (isLogined() == false) {
-          System.out.println("로그인 후 글 삭제");
-          return;
-        }
         doDelete();
         break;
       case "modify":
-        if (isLogined() == false) {
-          System.out.println("로그인 후 글 수정");
-          return;
-        }
         doModify();
         break;
     }
