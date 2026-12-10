@@ -3,6 +3,7 @@ package dto;
 public class Article extends Dto{
   private String title;
   private String body;
+  private String member;
 
   public String getUpdateDate() {
     return updateDate;
