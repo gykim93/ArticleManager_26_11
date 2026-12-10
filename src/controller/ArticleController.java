@@ -53,7 +53,7 @@ public class ArticleController extends Controller {
     String regDate = Util.getNowStr();
     String updateDate = Util.getNowStr();
 
-    Article article = new Article(id, regDate, updateDate, title, body);
+    Article article = new Article(id, regDate, updateDate, title, body, loginedMember.getId());
     articles.add(article);
 
     System.out.printf("%d번 글이 작성되었습니다.\n", id);
@@ -105,6 +105,7 @@ public class ArticleController extends Controller {
     System.out.println("번호 : " + foundArticle.getId());
     System.out.println("작성날짜 : " + foundArticle.getRegDate());
     System.out.println("수정날짜 : " + foundArticle.getUpdateDate());
+    System.out.println("작성자 : " + foundArticle.getMemberId());
     System.out.println("제목 : " + foundArticle.getTitle());
     System.out.println("내용 : " + foundArticle.getBody());
   }
@@ -159,8 +160,8 @@ public class ArticleController extends Controller {
 
   public void makeTestData() {
     System.out.println("== 테스트 데이터 생성 ==");
-    articles.add(new Article(1, "2026-12-03 18:00:00", "2026-12-03 18:30:00", "제목1", "내용1"));
-    articles.add(new Article(2, Util.getNowStr(), Util.getNowStr(), "제목2", "내용2"));
-    articles.add(new Article(3, Util.getNowStr(), Util.getNowStr(), "제목3", "내용3"));
+    articles.add(new Article(1, "2026-12-03 18:00:00", "2026-12-03 18:30:00", "제목1", "내용1", 1));
+    articles.add(new Article(2, Util.getNowStr(), Util.getNowStr(), "제목2", "내용2", 2));
+    articles.add(new Article(3, Util.getNowStr(), Util.getNowStr(), "제목3", "내용3", 3));
   }
 }

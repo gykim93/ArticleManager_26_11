@@ -1,9 +1,17 @@
 package dto;
 
-public class Article extends Dto{
+public class Article extends Dto {
   private String title;
   private String body;
-  private String member;
+  private int memberId;
+
+  public int getMemberId() {
+    return memberId;
+  }
+
+  public void setMemberId(int memberId) {
+    this.memberId = memberId;
+  }
 
   public String getUpdateDate() {
     return updateDate;
@@ -45,11 +53,12 @@ public class Article extends Dto{
     this.body = body;
   }
 
-  public Article(int id, String regDate, String updateDate, String title, String body) {
+  public Article(int id, String regDate, String updateDate, String title, String body, int memberId) {
     this.id = id;
     this.regDate = regDate;
     this.updateDate = updateDate;
     this.title = title;
     this.body = body;
+    this.memberId = memberId;
   }
 }
