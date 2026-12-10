@@ -1,3 +1,8 @@
+package controller;
+
+import dto.Member;
+import util.Util;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -12,14 +17,16 @@ public class MemberController extends Controller {
     this.sc = sc;
     this.members = new ArrayList<>();
   }
+
   public void doAction(String cmd, String actionMethodName) {
-   this.cmd = cmd;
-   switch (actionMethodName){
-     case "join":
-       doJoin();
-       break;
-   }
+    this.cmd = cmd;
+    switch (actionMethodName) {
+      case "join":
+        doJoin();
+        break;
+    }
   }
+
   // 회원가입
   private void doJoin() {
     System.out.println("== 회원가입 ==");

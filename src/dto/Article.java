@@ -1,9 +1,8 @@
-public class Article {
-  private int id;
+package dto;
+
+public class Article extends Dto{
   private String title;
   private String body;
-  private String updateDate;
-  private String regDate;
 
   public String getUpdateDate() {
     return updateDate;
